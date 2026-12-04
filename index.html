@@ -1,14 +1,63 @@
 <!DOCTYPE html>
 
 <html lang="en"><head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WM6SFQ26"></script>
+<!-- Google Analytics 4: background measurement -->
 <script>
+(function () {
+  'use strict';
+  const id = 'G-Y3JP708JS2';
+  // Respect existing opt-outs and browser privacy signals.
+  let declined = false;
+  try { declined = localStorage.getItem('academic_analytics_choice_v1') === 'decline'; } catch (_) {}
+  if (declined || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') {
+    window['ga-disable-' + id] = true;
+    return;
+  }
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+  window.gtag('js', new Date());
+  window.gtag('config', id, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: location.origin + location.pathname
+  });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(tag);
+  function event(name, params) { window.gtag('event', name, params || {}); }
+  document.addEventListener('DOMContentLoaded', () => {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            event(entry.target.id + '_section_view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0, rootMargin: '-20% 0px -35% 0px'});
+      document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
+    }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (href.startsWith('mailto:')) { event('contact_click', {contact_method:'email'}); return; }
+      let url; try { url = new URL(href, location.href); } catch (_) { return; }
+      if (url.hostname === 'doi.org' || a.closest('article.pub')) {
+        event('publication_click', {publication_title:a.textContent.trim(), publication_url:url.origin + url.pathname});
+      } else if (url.hostname === 'scholar.google.com') event('scholar_click');
+      else if (url.hostname === 'www.linkedin.com' || url.hostname === 'linkedin.com') event('linkedin_click');
+      else if (url.hostname === 'orcid.org') event('orcid_click');
+      else if (url.hostname === 'github.com') event('github_click');
+      else if (/\/Alben_CV\.pdf$/i.test(url.pathname)) event('cv_download');
+    });
+  });
+})();
 </script>
-  
-  <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Alben Rome Bagabaldo | Transportation, Infrastructure &amp; Data Science</title><meta content="Alben Rome Bagabaldo, Ph.D., researcher and educator in intelligent transportation, AI for infrastructure, systems engineering and resilient infrastructure at Rutgers University." name="description"/><meta content="index,follow" name="robots"/><style>
+
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Alben Rome Bagabaldo | Transportation, Infrastructure &amp; Data Science</title><meta content="Alben Rome Bagabaldo, Ph.D., researcher and educator in intelligent transportation, AI for infrastructure, systems engineering and resilient infrastructure at Rutgers University." name="description"/><meta content="index,follow" name="robots"/><style>
 :root{--ink:#183340;--muted:#52636d;--accent:#17675e;--line:#dbe4e6;--paper:#fff;--soft:#f1f6f5}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid #b97827;outline-offset:4px}header{border-bottom:1px solid var(--line)}.wrap{max-width:1120px;margin:auto;padding:0 28px}.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px;flex-wrap:wrap}.brand{font-weight:750;text-decoration:none;letter-spacing:-.02em;color:var(--ink)}nav{display:flex;flex-wrap:wrap;gap:20px}nav a{font-size:14px;color:var(--muted);text-decoration:none}.hero{display:grid;grid-template-columns:1fr 250px;gap:55px;align-items:center;padding-block:65px}.eyebrow{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(38px,5vw,63px);letter-spacing:-.055em;line-height:1.05;margin:14px 0}h2{font-size:32px;letter-spacing:-.035em;line-height:1.2;margin:10px 0 18px}h3{font-size:20px;line-height:1.35;letter-spacing:-.02em;margin-bottom:10px}p{margin-bottom:14px}.lead{font-size:21px;font-weight:550;line-height:1.4;max-width:680px}.muted{color:var(--muted)}.portrait{width:100%;max-height:375px;object-fit:cover;object-position:center bottom;background:var(--soft);border-radius:4px}.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:24px 0}.button{background:var(--accent);color:white;padding:11px 19px;text-decoration:none;border-radius:4px;font-weight:650}.affiliations{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:22px 0;gap:22px}.affiliations strong{display:block;font-size:17px}.affiliations span{font-size:14px;color:var(--muted)}section{padding:54px 0;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.tile{border:1px solid var(--line);padding:24px;border-radius:5px}.tile .num{display:block;font-size:13px;color:var(--accent);font-weight:700;margin-bottom:14px}.tile p{color:var(--muted);font-size:15px}.split{display:grid;grid-template-columns:1fr 1fr;gap:42px}.pub{padding:18px 0;border-top:1px solid var(--line)}.pub p{margin:3px 0;font-size:15px}.pub a{font-weight:600}.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:var(--accent)}.small{font-size:14px}.callout{background:var(--soft);padding:24px;border-left:3px solid var(--accent)}footer{padding:25px 0;color:var(--muted);font-size:14px}.skip{position:absolute;left:8px;top:-100px;background:white;padding:10px}.skip:focus{top:8px}.note{background:#f7f4e9;padding:10px 28px;text-align:center;color:#625322;font-size:13px}@media(max-width:720px){.wrap{padding-inline:20px}.hero{grid-template-columns:1fr;gap:24px;padding-block:38px}.portrait{max-width:220px}.grid,.split{grid-template-columns:1fr}.affiliations{grid-template-columns:1fr;gap:12px}nav{gap:12px}section{padding:36px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><link href="https://albenbagabaldo.github.io/" rel="canonical"/><meta content="Alben Rome Bagabaldo | Transportation, Infrastructure &amp; Data Science" property="og:title"/><meta content="Alben Rome Bagabaldo, Ph.D., researcher and educator in intelligent transportation, AI for infrastructure, systems engineering and resilient infrastructure at Rutgers University." property="og:description"/><meta content="https://albenbagabaldo.github.io/" property="og:url"/><meta content="profile" property="og:type"/><meta content="https://albenbagabaldo.github.io/assets/img/alben-headshot.jpg" property="og:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://albenbagabaldo.github.io/", "mainEntity": {"@type": "Person", "name": "Alben Rome Bagabaldo", "url": "https://albenbagabaldo.github.io/", "image": "https://albenbagabaldo.github.io/assets/img/alben-headshot.jpg", "jobTitle": "Postdoctoral Associate", "worksFor": {"@type": "Organization", "name": "Rutgers University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of California, Berkeley"}, "sameAs": ["https://scholar.google.com/citations?user=6mAR2LIAAAAJ", "https://orcid.org/0000-0002-4455-4975", "https://www.linkedin.com/in/albenbagabaldo/", "https://github.com/albenbagabaldo"]}}</script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="#main">Alben Bagabaldo</a><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header><main class="wrap" id="main"><div class="hero"><div><div class="eyebrow">Researcher · Engineer · Educator</div><h1>Alben Rome<br/>Bagabaldo, Ph.D.</h1><p class="lead">Transportation Systems · Infrastructure · AI &amp; Data Science</p><p class="muted">Postdoctoral Associate, Rutgers University</p><p>I develop computational and data-driven methods to understand, design and manage transportation and infrastructure systems. My work integrates systems engineering, artificial intelligence, spatial analytics and network science to advance safer, more efficient and resilient infrastructure.</p><div class="actions"><a class="button" href="#research">Explore research</a><a href="https://scholar.google.com/citations?user=6mAR2LIAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0000-0002-4455-4975">ORCID</a><a href="#contact">Contact</a></div></div><img alt="Professional portrait of Alben Rome Bagabaldo" class="portrait" height="375" src="assets/img/alben-headshot.jpg" width="250"/></div><div class="affiliations"><div><strong>Rutgers University</strong><span>Postdoctoral Associate</span></div><div><strong>Princeton University</strong><span>Former Postdoctoral Research Associate</span></div><div><strong>UC Berkeley</strong><span>Ph.D., Civil and Environmental Engineering · Systems Engineering</span></div></div>
 <section id="research"><div class="eyebrow">Research</div><h2>Research interests</h2><p class="muted">My research spans transportation and civil infrastructure systems, combining computational modeling, data science and systems engineering to address problems in mobility, safety, planning, operations and resilience. The areas below reflect complementary directions in my past and ongoing work.</p><div class="grid"><article class="tile"><span class="num">01 / Transportation</span><h3>Transportation systems, planning and operations</h3><p>Urban mobility, public transit, traffic operations and control, multimodal safety, and transportation planning and policy.</p><a href="https://doi.org/10.1007/s42421-024-00099-w">Selected research on navigation and congestion</a></article><article class="tile"><span class="num">02 / Computational methods</span><h3>AI, data science and computational modeling</h3><p>Machine learning, spatial AI, knowledge graphs, network science, digital twins and simulation for decision support.</p><a href="https://doi.org/10.1016/j.trip.2026.102352">Selected research on digital twins</a></article><article class="tile"><span class="num">03 / Resilience</span><h3>Infrastructure resilience and sustainability</h3><p>Transportation electrification, climate adaptation, infrastructure network resilience and data-driven planning.</p><a href="https://doi.org/10.1140/epjds/s13688-025-00559-5">Selected research on transit planning</a></article></div><div class="callout" style="margin-top:26px"><h3>Methods</h3><p style="margin:0">Geographic information systems · Spatiotemporal analytics · Network science · Machine learning and AI · Simulation · Optimization · Uncertainty quantification</p></div></section>
